@@ -38,7 +38,7 @@ $CFG->dataroot = getenv('MOODLE_DATA_ROOT') ?: '/var/moodledata';
 $CFG->dirroot = '/var/www/html';
 $CFG->admin = 'admin';
 
-$CFG->directorypermissions = 0777;
+$CFG->directorypermissions = 02775;
 
 require_once(__DIR__ . '/lib/setup.php');
 PHP
