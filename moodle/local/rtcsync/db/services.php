@@ -3,6 +3,14 @@
 defined('MOODLE_INTERNAL') || die();
 
 $functions = [
+    'local_rtcsync_get_plugin_status' => [
+        'classname' => 'local_rtcsync_external',
+        'methodname' => 'get_plugin_status',
+        'classpath' => 'local/rtcsync/externallib.php',
+        'description' => 'Read the installed RTC Sync plugin version without changing Moodle data.',
+        'type' => 'read',
+        'capabilities' => 'local/rtcsync:readmanagedstate',
+    ],
     'local_rtcsync_upsert_course' => [
         'classname' => 'local_rtcsync_external',
         'methodname' => 'upsert_course',

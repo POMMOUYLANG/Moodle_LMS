@@ -29,6 +29,39 @@ class local_rtcsync_external extends external_api
 
     use local_rtcsync_credit_class_external;
 
+    /** Read the installed plugin database version without touching course or user data. */
+    public static function get_plugin_status_parameters(): external_function_parameters
+    {
+        return new external_function_parameters([]);
+    }
+
+    public static function get_plugin_status(): array
+    {
+        self::validate_parameters(self::get_plugin_status_parameters(), []);
+        $context = context_system::instance();
+        self::validate_context($context);
+        require_capability('local/rtcsync:readmanagedstate', $context);
+
+        $plugin = core_plugin_manager::instance()->get_plugin_info('local_rtcsync');
+
+        return [
+            'plugin_version' => (string) ($plugin->versiondb ?? ''),
+            'plugin_disk_version' => (string) ($plugin->versiondisk ?? ''),
+            'plugin_release' => (string) ($plugin->release ?? ''),
+            'plugin_upgraded' => $plugin->is_installed_and_upgraded(),
+        ];
+    }
+
+    public static function get_plugin_status_returns(): external_single_structure
+    {
+        return new external_single_structure([
+            'plugin_version' => new external_value(PARAM_TEXT, 'Installed RTC-Sync plugin database version.'),
+            'plugin_disk_version' => new external_value(PARAM_TEXT, 'RTC-Sync plugin version in deployed source files.'),
+            'plugin_release' => new external_value(PARAM_TEXT, 'RTC-Sync release label from deployed source files.'),
+            'plugin_upgraded' => new external_value(PARAM_BOOL, 'True when the installed database version matches deployed source files.'),
+        ]);
+    }
+
     public static function upsert_course_parameters(): external_function_parameters
     {
         return new external_function_parameters([

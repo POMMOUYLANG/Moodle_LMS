@@ -822,5 +822,10 @@ function xmldb_local_rtcsync_upgrade(int $oldversion): bool
         upgrade_plugin_savepoint(true, 2026111700, 'local', 'rtcsync');
     }
 
+    if ($oldversion < 2026121600) {
+        // Register the read-only plugin status function used by SMS preflight.
+        upgrade_plugin_savepoint(true, 2026121600, 'local', 'rtcsync');
+    }
+
     return true;
 }
