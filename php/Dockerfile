@@ -16,7 +16,7 @@ RUN printf '%s\n' \
     && printf '[www]\npm.max_requests = 500\n' > /usr/local/etc/php-fpm.d/zzz-rtc-hardening.conf
 
 # Install system dependencies
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates git unzip libpng-dev libjpeg-dev libfreetype6-dev libxml2-dev libzip-dev \
     libicu-dev g++ libxslt1-dev libwebp-dev libonig-dev libcurl4-openssl-dev \
     locales \

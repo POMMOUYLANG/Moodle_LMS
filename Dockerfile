@@ -3,7 +3,7 @@ FROM php:8.3.37-apache-bookworm
 RUN php -r 'exit(PHP_VERSION_ID >= 80337 && PHP_VERSION_ID < 80400 ? 0 : 1);'
 
 # Install required packages and PHP extensions for Moodle
-RUN apt-get update && apt-get install -y \
+RUN apt-get update && apt-get install -y --no-install-recommends \
     libpng-dev libjpeg-dev libfreetype6-dev \
     libxml2-dev libzip-dev zip unzip git \
     libicu-dev g++ mariadb-client curl libcurl4-openssl-dev && \
