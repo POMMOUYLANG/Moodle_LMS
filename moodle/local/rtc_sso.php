@@ -232,10 +232,6 @@ function rtc_sso_fetch_login_token(string $email, string $password): ?string
 
         if (!$error && $code === 200 && !empty($response)) {
             $data = json_decode($response, true);
-            if (is_array($data) && !empty($data['mfa_required'])) {
-                rtc_sso_log_debug('RTC credential login requires MFA; refusing native Moodle password fallback.');
-                return '__MFA_REQUIRED__';
-            }
             if (is_array($data) && !empty($data['token']) && is_string($data['token'])) {
                 return $data['token'];
             }
@@ -719,13 +715,6 @@ function rtc_sso_try_credentials_login(): void
 
     rtc_sso_log_debug('Trying RTC credential login before Moodle native authentication.');
     $token = rtc_sso_fetch_login_token($email, $password);
-    if ($token === '__MFA_REQUIRED__') {
-        $portalurl = rtrim((string) (getenv('RTC_PORTAL_URL') ?: ''), '/');
-        if ($portalurl !== '') {
-            redirect($portalurl . '/login');
-        }
-        redirect(new moodle_url('/login/index.php', ['errorcode' => 3]));
-    }
     if ($token === null) {
         rtc_sso_log_debug('RTC credential login did not succeed; continuing Moodle native authentication.');
         return;
